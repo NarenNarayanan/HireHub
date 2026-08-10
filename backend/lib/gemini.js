@@ -5,7 +5,7 @@
 // Uses Node's built-in fetch (Node 18+) rather than the @google/genai SDK,
 // to avoid pulling in another dependency for a single API call.
 
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.6-flash";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 const isConfigured = () => Boolean(process.env.GEMINI_API_KEY);
