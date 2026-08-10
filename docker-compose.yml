@@ -1,0 +1,54 @@
+# Spins up the whole HireHub stack: MongoDB + Express API + React dev server.
+# Run with:  docker compose up
+# Stop with: docker compose down          (add -v to also wipe the Mongo volume)
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: hirehub-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db   # named volume so DB data survives container restarts
+
+  backend:
+    build: ./backend
+    container_name: hirehub-backend
+    restart: unless-stopped
+    ports:
+      - "4444:4444"
+    environment:
+      PORT: 4444
+      # "mongo" here is the service name above - Docker's internal DNS resolves
+      # it to the mongo container's IP, so we don't hardcode localhost/an IP.
+      MONGO_URI: mongodb://mongo:27017/hirehub_db
+      JWT_SECRET: dev_only_change_me
+      CLIENT_ORIGIN: http://localhost:3000
+    depends_on:
+      - mongo
+    volumes:
+      - ./backend:/app          # bind mount: local edits show up in the container instantly
+      - /app/node_modules       # but keep the container's own node_modules (don't overwrite with host's)
+      - uploads-resume:/app/public/resume
+      - uploads-profile:/app/public/profile
+
+  frontend:
+    build: ./frontend
+    container_name: hirehub-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_URL: http://localhost:4444
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    stdin_open: true   # harmless to keep; not required by Vite's dev server
+
+volumes:
+  mongo-data:
+  uploads-resume:
+  uploads-profile:

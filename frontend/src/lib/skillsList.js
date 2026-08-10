@@ -1,0 +1,166 @@
+// A broad, curated vocabulary for the skills autocomplete. Keeping this as
+// a flat list of strings (rather than nested by category) keeps the
+// filtering in SkillsInput a single, fast `.includes()` pass.
+const SKILLS_LIST = [
+  // Programming languages
+  "C",
+  "C++",
+  "C#",
+  "Java",
+  "Python",
+  "JavaScript",
+  "TypeScript",
+  "Go",
+  "Rust",
+  "Ruby",
+  "PHP",
+  "Swift",
+  "Kotlin",
+  "Scala",
+  "R",
+  "MATLAB",
+  "Dart",
+  "Perl",
+  "Objective-C",
+  "Solidity",
+  "Bash / Shell Scripting",
+
+  // Web / frontend
+  "HTML",
+  "CSS",
+  "Sass",
+  "Tailwind CSS",
+  "Bootstrap",
+  "React",
+  "Next.js",
+  "Vue.js",
+  "Nuxt.js",
+  "Angular",
+  "Svelte",
+  "jQuery",
+  "Redux",
+  "GraphQL",
+  "Webpack",
+  "Vite",
+
+  // Backend / frameworks
+  "Node.js",
+  "Express.js",
+  "Django",
+  "Flask",
+  "FastAPI",
+  "Spring Boot",
+  "Ruby on Rails",
+  "Laravel",
+  "ASP.NET",
+  "NestJS",
+
+  // Databases
+  "MongoDB",
+  "MySQL",
+  "PostgreSQL",
+  "SQLite",
+  "Redis",
+  "Cassandra",
+  "Oracle DB",
+  "Firebase",
+  "DynamoDB",
+  "Elasticsearch",
+  "Neo4j",
+  "SQL",
+
+  // Cloud / DevOps
+  "AWS",
+  "Microsoft Azure",
+  "Google Cloud Platform",
+  "Docker",
+  "Kubernetes",
+  "Terraform",
+  "Jenkins",
+  "CI/CD",
+  "Git",
+  "GitHub Actions",
+  "Linux",
+  "Nginx",
+  "Ansible",
+
+  // Data / ML / AI
+  "Machine Learning",
+  "Deep Learning",
+  "Natural Language Processing",
+  "Computer Vision",
+  "TensorFlow",
+  "PyTorch",
+  "Scikit-learn",
+  "Pandas",
+  "NumPy",
+  "Data Analysis",
+  "Data Visualization",
+  "Power BI",
+  "Tableau",
+  "Apache Spark",
+  "Hadoop",
+
+  // Mobile
+  "Android Development",
+  "iOS Development",
+  "React Native",
+  "Flutter",
+
+  // Testing / QA
+  "Unit Testing",
+  "Jest",
+  "Cypress",
+  "Selenium",
+  "Postman",
+  "Test-Driven Development",
+
+  // Design
+  "Figma",
+  "Adobe XD",
+  "Photoshop",
+  "Illustrator",
+  "UI/UX Design",
+  "Sketch",
+
+  // CS fundamentals
+  "Data Structures",
+  "Algorithms",
+  "System Design",
+  "Object-Oriented Programming",
+  "Operating Systems",
+  "Computer Networks",
+  "DBMS",
+
+  // Productivity / business tools
+  "Jira",
+  "Slack",
+  "Notion",
+  "Microsoft Excel",
+  "VS Code",
+
+  // Soft skills
+  "Communication",
+  "Leadership",
+  "Teamwork",
+  "Problem Solving",
+  "Time Management",
+  "Critical Thinking",
+  "Adaptability",
+  "Project Management",
+  "Public Speaking",
+  "Negotiation",
+
+  // Business / marketing
+  "Digital Marketing",
+  "SEO",
+  "Content Writing",
+  "Sales",
+  "Customer Service",
+  "Business Analysis",
+  "Product Management",
+  "Financial Analysis",
+  "Accounting",
+];
+
+export default SKILLS_LIST;

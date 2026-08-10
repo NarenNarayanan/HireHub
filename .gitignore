@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Build output
+/frontend/build
+/backend/public/resume/
+/backend/public/profile/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+DEPLOYMENT.md
+WEEK1_MIGRATION_NOTES_3_4.md
+WEEK1_MIGRATION_NOTES.md
